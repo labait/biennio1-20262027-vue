@@ -12,6 +12,10 @@ onMounted(async () => {
     '1LsKlWPSWpogwFFHdCUsasywAylZKuZm04Jkz_fIq35U',
     'projects'
   );
+  projects.value = projects.value.map(project => ({
+    ...project,
+    image: resolveImageUrl(project.image)
+  }))
   console.log(projects.value)
 
 }) 
@@ -49,6 +53,12 @@ async function fetchSheet(sheetId, sheetName, query = null) {
   });
   console.log(JSON.stringify(data, null, 2));
   return data;
+}
+
+function resolveImageUrl(image) {
+  if (typeof image !== 'string' || image === '') return image
+  if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(image)) return image
+  return `${import.meta.env.BASE_URL}${image.replace(/^\/+/, '')}`
 }
 
 provide('projects', projects)
