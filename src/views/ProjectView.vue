@@ -5,9 +5,13 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 const projects = inject('projects')
 
-const project = computed(() =>
-  projects.find(p => p.id === Number(route.params.id))
-)
+const project = computed(() => {
+  try {
+    return projects.value.find(p => p.id === Number(route.params.id))
+  } catch (error) {
+    return null
+  }
+})
 </script>
 
 <template>

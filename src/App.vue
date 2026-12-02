@@ -26,7 +26,7 @@ async function fetchSheet(sheetId, sheetName, query = null) {
   const json = JSON.parse(text.match(/setResponse\((.*)\);?$/s)[1]);
 
   const cols = json.table.cols.map(c => c.label || c.id);
-  return json.table.rows.map(row => {
+  const data = json.table.rows.map(row => {
     const obj = {};
     row.c.forEach((cell, i) => {
       let value = cell ? cell.v : null;
@@ -39,6 +39,16 @@ async function fetchSheet(sheetId, sheetName, query = null) {
     });
     return obj;
   });
+  // remove from rows keys that are empty
+  data.forEach(row => {
+    Object.keys(row).forEach(key => {
+      if (row[key] === null || row[key] === '') {
+        delete row[key];
+      }
+    });
+  });
+  console.log(JSON.stringify(data, null, 2));
+  return data;
 }
 
 provide('projects', projects)
